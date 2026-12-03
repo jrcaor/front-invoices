@@ -1,13 +1,14 @@
 import { Component, inject, model } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { UserService } from '../../services/user_service/user-service';
 import { User } from '../../model/interface_user';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [FormsModule],
   selector: 'app-authentication',
   styleUrl: './authentication.css',
   templateUrl: './authentication.html',
+  imports:[CommonModule, FormsModule],
   standalone: true
 })
 export class Authentication {
@@ -15,6 +16,15 @@ export class Authentication {
   mail = model<string>()
   passwd = model<string>()
   userService=inject(UserService)
+
+  onMailInput(event: Event) {
+    this.mail.set((event.target as HTMLInputElement).value);
+  }
+
+  onPasswordInput(event: Event) {
+    this.passwd.set((event.target as HTMLInputElement).value);
+  }
+
   logejarse() {
     
     let user=this.userService.validate(this.mail() as string,this.passwd() as string) as User

@@ -1,1 +1,20 @@
 /* You can add global styles to this file, and also import other style files */
+.fila-alternativa {
+  background: var(--ion-color-light);
+}
+
+.fila-seleccionada {
+  background: var(--ion-color-medium, #38d7ffe2);
+  color: var(--ion-color-primary-contrast, #fff);
+}
+/* ion-alert .alert-button.alert-btn-cancelar,*/
+ion-alert .alert-button.alert-btn-cancelar .alert-button-inner {
+  color: var(--ion-color-medium);
+}
+
+ion-alert .alert-button.alert-btn-aceptar,
+ion-alert .alert-button.alert-btn-aceptar .alert-button-inner {
+    color: var(--ion-color-light);
+    background-color: var(--ion-color-primary-tint);
+    border-radius: 8px;
+}

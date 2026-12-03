@@ -1,12 +1,94 @@
 <div class="ion-page">
-  <ion-grid>
-    <ion-row>
-      <ion-col>Iva</ion-col>
-    </ion-row>
-    @for (item of ives(); track item.iva; let idx = $index, e = $even) {
-    <ion-row><ion-col>{{item.iva }}</ion-col> </ion-row>
-    } @empty {
-    <p>No hi ha elements disponibles.</p>
-    }
-  </ion-grid>
+  <!-- Llista -->
+  <div class="iva-list">
+    <div class="iva-list-actions">
+      <ion-button type="button"  fill="solid">
+        <ion-icon slot="start" name="add-outline" aria-hidden="true"></ion-icon>
+        Afig IVA
+      </ion-button>
+    </div>
+    <div class="iva-scroll">
+      <ion-grid>
+        <ion-row class="iva-header">
+          <ion-col>Iva</ion-col>
+          <ion-col>Nombre</ion-col>
+        </ion-row>
+        @for (item of ives(); track item.id; let esParell = $even) {
+          <ion-row
+            [class.fila-alternativa]="esParell"
+            [class.fila-seleccionada]="selectedIva()?.id === item.id"
+            (click)="onClickIvaRow(item)"
+          >
+            <ion-col>{{ item.valor }}</ion-col>
+            <ion-col>{{ item.nombre }}</ion-col>
+          </ion-row>
+        } @empty {
+          <p>No hi ha elements disponibles.</p>
+        }
+      </ion-grid>
+    </div>
+  </div>
+  <!-- Detall -->
+  @if (selectedIva(); as iva) {
+    <div class="iva-detail">
+      <ion-grid>
+        <ion-row class="iva-header">
+          <ion-col>Iva</ion-col>
+          <ion-col>Nombre</ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col>
+            <ion-input
+              label="Iva"
+              label-placement="floating"
+              type="number"
+              [(ngModel)]="iva.valor"
+            ></ion-input>
+          </ion-col>
+          <ion-col>
+            <ion-input
+              label="Nombre"
+              label-placement="floating"
+              type="text"
+              [(ngModel)]="iva.nombre"
+            ></ion-input>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+      <div class="iva-detail-actions">
+        @if (showEditDeleteActions()) {
+          <div class="iva-detail-action-group">
+            <ion-button type="button" fill="outline">
+              <ion-icon slot="start" name="create-outline" aria-hidden="true"></ion-icon>
+              Edita
+            </ion-button>
+            <ion-button type="button" fill="outline" color="danger">
+              <ion-icon slot="start" name="trash-outline" aria-hidden="true"></ion-icon>
+              Esborra
+            </ion-button>
+          </div>
+        }
+        @if (showAcceptCancelActions()) {
+          <div class="iva-detail-action-group">
+            <ion-button type="button" fill="outline" color="success">
+              <ion-icon slot="start" name="save-outline" aria-hidden="true"></ion-icon>
+              Accepta
+            </ion-button>
+            <ion-button type="button" fill="outline" color="tertiary">
+              <ion-icon slot="start" name="close-outline" aria-hidden="true"></ion-icon>
+              Cancel·la
+            </ion-button>
+          </div>
+        }
+      </div>
+    </div>
+  }
 </div>
+<ion-toast
+  [isOpen]="avisoOpen()"
+  [message]="avisoMessage()"
+  [color]="avisoColor()"
+  [duration]="6000"
+  position="middle"
+  (didDismiss)="tancarAviso()"
+></ion-toast>
